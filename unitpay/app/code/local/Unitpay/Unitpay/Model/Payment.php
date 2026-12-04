@@ -174,6 +174,8 @@ class Unitpay_Unitpay_Model_Payment extends Mage_Payment_Model_Method_Abstract
         ksort($params);
         unset($params['sign']);
         unset($params['signature']);
+        // Иначе params[PHP_INT_MAX] не даст array_push добавить секрет в подпись (PHP 7)
+        unset($params[PHP_INT_MAX]);
         array_push($params, $secretKey);
         array_unshift($params, $method);
         return hash('sha256', join('{up}', $params));
